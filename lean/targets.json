@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052244-82B5-KurkovA396981PositiveColumnFactorialSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that at least one array satisfies the defining equations and that for every such array $A$, every $n\\in\\mathbb N$ and every $k\\ge 1$,\n$$\nA(n,k+f(k)+1)=\\sum_{j=0}^{n} A(j,k)\\frac{(n+f(k))!}{(f(k)+j)!}.\n$$\nThe sum includes both $j=0$ and $j=n$. Factorials are taken in $\\mathbb N$ and the equality is evaluated in $\\mathbb Q$, with the factorials cast to $\\mathbb Q$ before division.",
+          "title": "Kurkov’s OEIS A396981 Conjecture 1 on the positive-column factorial sum",
+          "value": "The identity expresses the column $k+f(k)+1$ as factorially weighted sums from column $k$."
+        },
+        "zh": {
+          "statement": "证明至少存在一个满足定义条件的数组，并且对每个这样的数组 $A$、每个 $n\\in\\mathbb N$ 和每个 $k\\ge 1$，都有\n$$\nA(n,k+f(k)+1)=\\sum_{j=0}^{n} A(j,k)\\frac{(n+f(k))!}{(f(k)+j)!}.\n$$\n求和包括 $j=0$ 和 $j=n$ 两端。阶乘在 $\\mathbb N$ 中计算，等式在 $\\mathbb Q$ 中成立，阶乘值先转入 $\\mathbb Q$ 再作除法。",
+          "title": "Kurkov 的 OEIS A396981 猜想 1：正列的阶乘和",
+          "value": "该恒等式将第 $k+f(k)+1$ 列的各项表示为第 $k$ 列各项的阶乘加权和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A396981 revision 45 of 19 June 2026, %N for the array definition and %F Conjecture 1 for the identity after “we have”. The column index is positive by the offset of A002024.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed the identity in OEIS A396981. The cited TrureTuring theorem proves the positive-column assertion and establishes existence under the same defining equations.",
+        "revision": "a8e139cc7a90af51203af1296ec1b3bc035b725c",
+        "sha256": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f"
+      },
+      "state": "preparing",
+      "target_digest": "f10b3afa2540ca7475277166fdbe532b6795f6934029dfb8a722ace7085eab63"
+    }
+  }
 }
