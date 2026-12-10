@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb N=\\{0,1,2,\\ldots\\}$. For every positive integer $q$, let $f(q)=\\mathrm{A002024}(q)$ be the unique positive integer $s$ with\n$$\n\\frac{s(s-1)}2<q\\le\\frac{s(s+1)}2.\n$$",
+      "id": "positive-index",
+      "lean_fragment": "private theorem kurkovA396981UpperExists (q : ℕ) : ∃ s : ℕ, 2 * q ≤ s * (s + 1) := by\n  refine ⟨2 * q, ?_⟩\n  nlinarith\n\n-- OEIS A002024 at positive indices, with the least triangular bound as its definition.\nprivate def kurkovA396981Index (q : ℕ) : ℕ := Nat.find (kurkovA396981UpperExists q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(0,q)=1$ for every $q\\ge 0$",
+      "id": "zero-row",
+      "lean_fragment": "(∀ q, A 0 q = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(n,0)=0$ for every $n\\ge 1$",
+      "id": "zero-column",
+      "lean_fragment": "(∀ n, 1 ≤ n → A n 0 = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An array $A\\colon\\mathbb N\\times\\mathbb N\\to\\mathbb N$ satisfies the defining equations if $A(0,q)=1$ for every $q\\ge 0$, $A(n,0)=0$ for every $n\\ge 1$, and for every $n,q\\ge 1$,\n$$\nA(n,q)=A(n,q-f(q))+(n+f(q)-1)A(n-1,q).\n$$",
+      "id": "positive-recurrence",
+      "lean_fragment": "∀ n q, 1 ≤ n → 1 ≤ q →\n    A n q = A n (q - kurkovA396981Index q) +\n      (n + kurkovA396981Index q - 1) * A (n - 1) q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that at least one array satisfies the defining equations",
+      "id": "array-existence",
+      "lean_fragment": "(∃ A : ℕ → ℕ → ℕ, kurkovA396981IsArray A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such array $A$, every $n\\in\\mathbb N$ and every $k\\ge 1$,\n$$\nA(n,k+f(k)+1)=\\sum_{j=0}^{n} A(j,k)\\frac{(n+f(k))!}{(f(k)+j)!}.\n$$",
+      "id": "positive-column-identity",
+      "lean_fragment": "∀ A : ℕ → ℕ → ℕ, kurkovA396981IsArray A → ∀ n k : ℕ, 1 ≤ k →\n    (A n (k + kurkovA396981Index k + 1) : ℚ) =\n      ∑ j ∈ range (n + 1), (A j k : ℚ) *\n        ((n + kurkovA396981Index k).factorial : ℚ) /\n        ((kurkovA396981Index k + j).factorial : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum includes both $j=0$ and $j=n$. Factorials are taken in $\\mathbb N$ and the equality is evaluated in $\\mathbb Q$, with the factorials cast to $\\mathbb Q$ before division.",
+      "id": "inclusive-rational-sum",
+      "lean_fragment": "(A n (k + kurkovA396981Index k + 1) : ℚ) =\n      ∑ j ∈ range (n + 1), (A j k : ℚ) *\n        ((n + kurkovA396981Index k).factorial : ℚ) /\n        ((kurkovA396981Index k + j).factorial : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8e139cc7a90af51203af1296ec1b3bc035b725c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes all defining equations, makes existence explicit and states Kurkov’s sum for every lawful array, every natural row and every positive column. It uses rational factorial weights and includes both summation endpoints.",
+      "credit": "Mikhail Kurkov is the proposer of Conjecture 1 in OEIS A396981 revision 45. The source uses the OEIS sequence A002024 for the column index. TrureTuring supplies the separately cited formal proof at the pinned revision.",
+      "motivation": "The array is defined by a recurrence on rows and columns. The conjecture asks for an explicit weighted expression connecting a column to another column whose index is determined by its triangular block.",
+      "statement": "Show that at least one array satisfies the defining equations and that for every such array $A$, every $n\\in\\mathbb N$ and every $k\\ge 1$,\n$$\nA(n,k+f(k)+1)=\\sum_{j=0}^{n} A(j,k)\\frac{(n+f(k))!}{(f(k)+j)!}.\n$$\nThe sum includes both $j=0$ and $j=n$. Factorials are taken in $\\mathbb N$ and the equality is evaluated in $\\mathbb Q$, with the factorials cast to $\\mathbb Q$ before division.",
+      "title": "Kurkov’s OEIS A396981 Conjecture 1 on the positive-column factorial sum"
+    },
+    "zh": {
+      "contribution": "冻结目标明确要求存在满足定义方程的数组，并对每个这样的数组、每个非负行指标和每个正列指标陈述恒等式。阶乘在自然数中计算，除法在有理数中进行，求和包含两端。",
+      "credit": "Mikhail Kurkov 在 OEIS A396981 提出猜想 1，本次按第 45 版核对。列指标函数采用 OEIS A002024 的约定。TrureTuring 的形式化证明另有固定提交与声明坐标。",
+      "motivation": "A396981 用递推式定义自然数数组。猜想问能否把由三角数分块确定的移位列，逐项写成原列的阶乘加权和。",
+      "statement": "证明至少存在一个满足定义条件的数组，并且对每个这样的数组 $A$、每个 $n\\in\\mathbb N$ 和每个 $k\\ge 1$，都有\n$$\nA(n,k+f(k)+1)=\\sum_{j=0}^{n} A(j,k)\\frac{(n+f(k))!}{(f(k)+j)!}.\n$$\n求和包括 $j=0$ 和 $j=n$ 两端。阶乘在 $\\mathbb N$ 中计算，等式在 $\\mathbb Q$ 中成立，阶乘值先转入 $\\mathbb Q$ 再作除法。",
+      "title": "Kurkov 的 OEIS A396981 猜想 1：正列的阶乘和"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052244-82B5-KurkovA396981PositiveColumnFactorialSum",
+  "review_scope": {
+    "boundary_cases": "The corner is one, other column-zero entries are zero, and the formula includes n = 0 and k = 1. Both j endpoints occur and each denominator factorial is nonzero.",
+    "correspondence": {
+      "conclusion": "The target requires existence of an admissible array and the rational factorial-sum equality for every admissible array and permitted row and column.",
+      "correspondence": "The source boundary A(n,0)=0^n splits at row zero. Finset.range (n + 1) gives the source’s inclusive sum, and the casts put the equality and quotient in the rational field.",
+      "definitions": "A is a natural-valued array with natural rows and columns. The private index is the least natural s satisfying 2q ≤ s(s+1), the positive-index block of A002024.",
+      "hypotheses": "An admissible A satisfies both boundary equations and the recurrence at positive n and q. In the identity n ranges over the naturals and k satisfies 1 ≤ k.",
+      "reviewer": "site-review-TqmsRlOaMPXcQpd4wbpMtyVurpDS9w_BGLQSEa48Vy8",
+      "scope": "The identity audited is A396981 Conjecture 1. Conjectures 2, 3 and 4 have distinct %F entries. The adjacent Stirling formula in the Conjecture 1 sentence introduces the analogy.",
+      "source_statement": "OEIS A396981 revision 45 gives the array in %N and the factorial identity after “we have” in %F Conjecture 1. The positive column domain follows from the A002024 indexing convention."
+    },
+    "dependencies": "The target uses the A396981 definition, the A002024 positive-block convention and Mathlib natural minima, factorials, finite sums and rational arithmetic. The pinned TrureTuring declaration supports the separate solution submission.",
+    "domains": "All array values, indices and factorial arguments are natural. The block index is used at positive indices and the final weighted sum is evaluated in the rationals.",
+    "nonvacuity": "The first conjunct requires an array that meets the defining equations. The fixed TrureTuring declaration supplies a witness and subsequently quantifies over every lawful array.",
+    "preparer": "site-publication-a8e139cc7a90af51203af1296ec1b3bc035b725c",
+    "reviewer": "site-review-TqmsRlOaMPXcQpd4wbpMtyVurpDS9w_BGLQSEa48Vy8",
+    "source_sha256": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f",
+    "target_digest": "f10b3afa2540ca7475277166fdbe532b6795f6934029dfb8a722ace7085eab63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "A396981 revision 45 of 19 June 2026, %N for the array definition and %F Conjecture 1 for the identity after “we have”. The column index is positive by the offset of A002024.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov posed the identity in OEIS A396981. The cited TrureTuring theorem proves the positive-column assertion and establishes existence under the same defining equations.",
+    "revision": "a8e139cc7a90af51203af1296ec1b3bc035b725c",
+    "sha256": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f"
+  },
+  "source_digest": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f",
+  "sources": {
+    "README.md": {
+      "sha256": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nopen Finset\n\nprivate theorem kurkovA396981UpperExists (q : ℕ) : ∃ s : ℕ, 2 * q ≤ s * (s + 1) := by\n  refine ⟨2 * q, ?_⟩\n  nlinarith\n\n-- OEIS A002024 at positive indices, with the least triangular bound as its definition.\nprivate def kurkovA396981Index (q : ℕ) : ℕ := Nat.find (kurkovA396981UpperExists q)\n\nprivate def kurkovA396981IsArray (A : ℕ → ℕ → ℕ) : Prop :=\n  (∀ q, A 0 q = 1) ∧\n  (∀ n, 1 ≤ n → A n 0 = 0) ∧\n  ∀ n q, 1 ≤ n → 1 ≤ q →\n    A n q = A n (q - kurkovA396981Index q) +\n      (n + kurkovA396981Index q - 1) * A (n - 1) q\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : ℕ → ℕ → ℕ, kurkovA396981IsArray A) ∧\n  ∀ A : ℕ → ℕ → ℕ, kurkovA396981IsArray A → ∀ n k : ℕ, 1 ≤ k →\n    (A n (k + kurkovA396981Index k + 1) : ℚ) =\n      ∑ j ∈ range (n + 1), (A j k : ℚ) *\n        ((n + kurkovA396981Index k).factorial : ℚ) /\n        ((kurkovA396981Index k + j).factorial : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "f10b3afa2540ca7475277166fdbe532b6795f6934029dfb8a722ace7085eab63"
+  },
+  "target_id": "proposition"
+}

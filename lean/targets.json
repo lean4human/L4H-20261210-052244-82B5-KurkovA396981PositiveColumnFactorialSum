@@ -24,6 +24,30 @@
           "value": "该恒等式将第 $k+f(k)+1$ 列的各项表示为第 $k$ 列各项的阶乘加权和。"
         }
       },
+      "review": {
+        "boundary_cases": "The corner is one, other column-zero entries are zero, and the formula includes n = 0 and k = 1. Both j endpoints occur and each denominator factorial is nonzero.",
+        "correspondence": {
+          "conclusion": "The target requires existence of an admissible array and the rational factorial-sum equality for every admissible array and permitted row and column.",
+          "correspondence": "The source boundary A(n,0)=0^n splits at row zero. Finset.range (n + 1) gives the source’s inclusive sum, and the casts put the equality and quotient in the rational field.",
+          "definitions": "A is a natural-valued array with natural rows and columns. The private index is the least natural s satisfying 2q ≤ s(s+1), the positive-index block of A002024.",
+          "hypotheses": "An admissible A satisfies both boundary equations and the recurrence at positive n and q. In the identity n ranges over the naturals and k satisfies 1 ≤ k.",
+          "reviewer": "site-review-TqmsRlOaMPXcQpd4wbpMtyVurpDS9w_BGLQSEa48Vy8",
+          "scope": "The identity audited is A396981 Conjecture 1. Conjectures 2, 3 and 4 have distinct %F entries. The adjacent Stirling formula in the Conjecture 1 sentence introduces the analogy.",
+          "source_statement": "OEIS A396981 revision 45 gives the array in %N and the factorial identity after “we have” in %F Conjecture 1. The positive column domain follows from the A002024 indexing convention."
+        },
+        "dependencies": "The target uses the A396981 definition, the A002024 positive-block convention and Mathlib natural minima, factorials, finite sums and rational arithmetic. The pinned TrureTuring declaration supports the separate solution submission.",
+        "domains": "All array values, indices and factorial arguments are natural. The block index is used at positive indices and the final weighted sum is evaluated in the rationals.",
+        "evidence": {
+          "audit_sha256": "c2168d19e1651c3c5d3404a93a5ed99f3eb9464728564d4c4c1c7e66e273676a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9235c21dbca71f581bb4cf4b2b688a86cf94ed80432a15f68c2a8d200333123c"
+        },
+        "nonvacuity": "The first conjunct requires an array that meets the defining equations. The fixed TrureTuring declaration supplies a witness and subsequently quantifies over every lawful array.",
+        "preparer": "site-publication-a8e139cc7a90af51203af1296ec1b3bc035b725c",
+        "reviewer": "site-review-TqmsRlOaMPXcQpd4wbpMtyVurpDS9w_BGLQSEa48Vy8",
+        "source_sha256": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f",
+        "target_digest": "f10b3afa2540ca7475277166fdbe532b6795f6934029dfb8a722ace7085eab63"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "a8e139cc7a90af51203af1296ec1b3bc035b725c",
         "sha256": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f10b3afa2540ca7475277166fdbe532b6795f6934029dfb8a722ace7085eab63"
     }
   }
