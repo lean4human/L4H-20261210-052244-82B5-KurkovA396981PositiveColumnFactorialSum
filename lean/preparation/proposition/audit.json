@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An endpoint q = s(s+1)/2 stays in the s block, and the next index enters the next block. At q = 1 the label is 1. The auxiliary value at q = 0 is unused.",
+      "clause": "positive-index",
+      "conclusion": "The least triangular bound is the label of the block containing q in A002024, where each positive integer s occurs exactly s times.",
+      "definitions": "Target defines the first s with 2q at most s(s+1). At q positive the minimum is positive, and testing its predecessor gives the strict lower triangular inequality. Both adjacent products are even.",
+      "dependencies": "The positive-index convention comes from OEIS A002024. The frozen definition uses Nat.find and the natural triangular inequality, with a witness provided by kurkovA396981UpperExists.",
+      "hypotheses": "The definition is used in the manuscript only for positive q. Target passes positive q in the recurrence and positive k in the factorial identity.",
+      "nonvacuity": "For every q at least one, s = q already bounds 2q, so the set defining the minimum is nonempty and the chosen s is at most q.",
+      "quantifiers": "For each natural index q at least one, the displayed triangular inequalities specify exactly one positive block label s.",
+      "scope_and_credit": "A002024 supplies the block-index definition used by Kurkov in A396981 revision 45. TrureTuring uses the same minimum in the pinned formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 0 this equation fixes A(0,0) to one. The positive-row zero-column equation starts at n = 1.",
+      "clause": "zero-row",
+      "conclusion": "The array value is exactly one in each entry of the zero row, as required by the first conjunct of the Lean array predicate.",
+      "definitions": "The array is a function from two natural indices to naturals. The first argument of A is the row and the second is the column.",
+      "dependencies": "This boundary value is given directly by the definition in OEIS A396981 %N. Its Lean clause uses the natural numeral one.",
+      "hypotheses": "The zero-row equation uses only that A satisfies the defining equations and q is natural. It has no positive-column guard.",
+      "nonvacuity": "Column zero and column one are both covered. The lawful array registered upstream supplies a witness to the full array predicate.",
+      "quantifiers": "Every natural column q is included in the zero row, with the column-zero corner among those entries.",
+      "scope_and_credit": "The row-zero convention is part of Kurkov’s source array and applies wherever the array is used in the frozen conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause includes n = 1. The row-zero clause sets the shared corner to one, agreeing with the zeroth-power convention.",
+      "clause": "zero-column",
+      "conclusion": "The value in column zero is zero in every positive row, matching the second conjunct of the Lean array predicate.",
+      "definitions": "The source has A(n,0) = 0 to the power n. At positive n that power is zero. Lean states this value directly.",
+      "dependencies": "The source dependency is the boundary A(n,0)=0^n in OEIS A396981 %N alongside the explicit zero row.",
+      "hypotheses": "The row guard 1 ≤ n in the Lean clause is the positive-row case of the source zero-column boundary.",
+      "nonvacuity": "The row range includes n = 1 and every successor. The upstream lawful array satisfies this boundary clause together with the zero row.",
+      "quantifiers": "For every natural row n satisfying 1 ≤ n, the defining equations specify the entry in column zero.",
+      "scope_and_credit": "The column-zero boundary belongs to Kurkov’s defining array. The factorial identity itself ranges over positive column indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the second summand uses row zero. At q = 1 the first summand uses column zero because f(1) = 1.",
+      "clause": "positive-recurrence",
+      "conclusion": "The equality specifies A(n,q) as the sum of the same-row lower column and the scaled previous-row entry, with the factors and indices in the order of %N.",
+      "definitions": "The recurrence uses the array entry in the same row at q minus f(q), plus the previous row at q multiplied by n plus f(q) minus one.",
+      "dependencies": "This defining equation is the displayed recurrence in A396981 %N. Lean uses the positive-index A002024 definition in the same column and coefficient positions.",
+      "hypotheses": "The guards give n and q at least one. The block definition gives 1 ≤ f(q) ≤ q, so every subtraction in this equation agrees with ordinary subtraction.",
+      "nonvacuity": "The positive-index domain contains n = q = 1, and the pinned array_lawful theorem witnesses simultaneous consistency with both boundary equations.",
+      "quantifiers": "The recurrence ranges over each pair of positive natural indices n and q for the given natural-valued array.",
+      "scope_and_credit": "This clause gives Kurkov’s array definition. The distinct previous-row sum conjecture at OEIS %F Conjecture 2 has its own source coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness covers A(0,0) = 1, the remaining zero row, and every positive-row entry in column zero.",
+      "clause": "array-existence",
+      "conclusion": "The frozen target explicitly requires a lawful array, making the source array’s existence an obligation of the formalization.",
+      "definitions": "The predicate expands to the zero row, the positive part of column zero and the recurrence at positive rows and columns.",
+      "dependencies": "This obligation makes explicit the array presupposed by the source’s recursive definition in %N. The fixed theorem supplies both conjuncts.",
+      "hypotheses": "The existence conjunct has no array input. Its witness must satisfy each of the three conditions defining the source array.",
+      "nonvacuity": "The pinned declaration provides its witness through array and array_lawful. The existence conjunct rules out vacuity of the universal identity.",
+      "quantifiers": "The first conjunct asserts that there is at least one function from natural rows and columns to natural entries satisfying the full predicate.",
+      "scope_and_credit": "The README and Target make existence explicit as part of the registration. Kurkov’s numbered conjecture in %F is the subsequent factorial identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes j = 0 and j = n. At n = 0 it has a single term and the equality reduces to one on each side. Column k = 1 is included.",
+      "clause": "positive-column-identity",
+      "conclusion": "The rational equality states exactly the formula after “we have” in %F Conjecture 1. It gives the shifted-column entry via the inclusive sum from the source column.",
+      "definitions": "The left side is A at row n and column k + f(k) + 1. Each summand uses A at row j and column k, with the factorial arguments n + f(k) and f(k) + j.",
+      "dependencies": "The shifted column and weights come from A396981 %F Conjecture 1, with f from A002024. Finset.range and rational casts implement the finite sum and division.",
+      "hypotheses": "The only array hypothesis is the defining predicate and the only explicit restriction on n and k is positivity of k. The row n may be zero.",
+      "nonvacuity": "The first conjunct supplies a lawful array. Since k = 1 is admissible and range (n + 1) always contains zero, the assertion applies to a nonempty family.",
+      "quantifiers": "For every natural-valued array A satisfying the defining predicate and every natural row n, the identity holds for all natural k with 1 ≤ k.",
+      "scope_and_credit": "Mikhail Kurkov posed the identity. The antecedent Stirling formula supplies an analogy in the source sentence, and TrureTuring’s pinned result proves the stated identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the denominator is f(k) factorial. At j = n numerator and denominator agree by commutativity, so the last weight is one.",
+      "clause": "inclusive-rational-sum",
+      "conclusion": "Lean expresses A(j,k) times the numerator factorial divided by the denominator factorial. This equals A(j,k) multiplied by the displayed factorial ratio in the manuscript.",
+      "definitions": "Finset.range (n + 1) indexes 0 through n. The factorials are formed in the naturals, and both are cast to the rationals before the quotient.",
+      "dependencies": "The inclusive range transcribes Sum_{j=0..n} from A396981 %F. The rational field gives the usual quotient for the source’s factorial weights.",
+      "hypotheses": "The arguments n + f(k) and f(k) + j are natural, so the denominator factorial is positive. The array entries in the equality are also cast to rationals.",
+      "nonvacuity": "The natural row n implies the summation range contains zero. The existence conjunct supplies permitted arrays, and all rational divisions here have nonzero denominators.",
+      "quantifiers": "The summation runs over each natural j from 0 through n for any row n and any positive column k in the identity.",
+      "scope_and_credit": "The endpoints and weight are part of Kurkov’s Conjecture 1. The manuscript records the arithmetic convention used by the frozen Lean statement and the pinned solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9235c21dbca71f581bb4cf4b2b688a86cf94ed80432a15f68c2a8d200333123c",
+  "repository": "lean4human/L4H-20261210-052244-82B5-KurkovA396981PositiveColumnFactorialSum",
+  "reviewer_operation": "site-review-TqmsRlOaMPXcQpd4wbpMtyVurpDS9w_BGLQSEa48Vy8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A396981 revision 45 at %N gives both boundary conditions and the guarded recurrence. The triangular block condition is the positive-index A002024 convention used in %F. Conjecture 1 gives its equality after “we have”, including both sum endpoints and the positions of the factorial arguments. The frozen manuscript makes the existence of the defined array explicit, retains each defining equation and quantifies over every admissible array with n natural and k positive. The frozen Lean conjunction and rational finite sum account for these obligations. The decoded English and Chinese statements state the same obligations and formulas. The following three numbered conjectures have independent source coordinates.",
+  "source_digest": "60ca5ec4effce66577d11ad02c2715a55a8e1ac0247755feebe4eeff081e559f",
+  "target_id": "proposition"
+}
